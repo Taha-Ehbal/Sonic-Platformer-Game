@@ -1,0 +1,62 @@
+﻿Prototypes
+Loading splashscreen
+    The screenManager class is responsible for managing different screens in the game including the Splashscreen, main menu and more. In Game1,
+    ScreenManager is initialised and used to manage transitions between the splashscreen and other game screens like the main menu
+    class Splashscreen : iScreen
+    {
+    private Texture2D Logo;
+    private float fadeAlpha = 1.0f;
+    private float fadeSpeed = 0.5f;
+    private float displayTimer = 1f;
+    private bool isFadingOut = false;
+    private bool isDone = false;
+
+    public Splashscreen(Texture2D _Logo)
+    {
+        Logo = _Logo;
+    }
+
+    public void Draw(SpriteBatch spriteBatch)
+    {
+
+        var origin = new Vector2(Logo.Width / 2f, Logo.Height / 2f);
+        spriteBatch.Draw(Logo, new Vector2(1280 / 2f, 720 / 2f), null, Color.White * fadeAlpha, 0f, origin, 1f, SpriteEffects.None, 0f);
+    }
+
+    public void Update(float delta)
+    {
+        displayTimer -= delta;
+
+        if (displayTimer <= 0 && !isFadingOut)
+        {
+            isFadingOut = true;
+        }
+
+        if (isFadingOut)
+        {
+            fadeAlpha -= fadeSpeed * delta;
+            if (fadeAlpha <= 0)
+            {
+                fadeAlpha = 0;
+                isDone = true;
+            }
+        }
+    }
+
+    public bool IsDone()
+    {
+        return isDone;
+    }
+    }
+Loading main menu
+Clickable buttons
+Loading Options menu
+Quitting game
+Loading into game
+Loading Pause Menu
+Textures like background and player loading
+player collision system
+Moving up, left, right
+acceleration
+multiple spritesheets
+Platform generator
